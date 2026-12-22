@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">RAG Search • TypeScript API</title>
+<desc id="desc">Index Markdown and embed the question locally. Rank stored passages with pgvector and optional BM25. Return passages or request a cited answer.</desc>
+<defs>
+<style>
+text{font:17px sans-serif;fill:#183348}.title{font:bold 34px sans-serif}.label{font:bold 14px sans-serif;letter-spacing:1.4px;fill:#086859}.fn{font:bold 17px monospace}.small{font:15px sans-serif}.box{fill:white;stroke:#bccdd6;stroke-width:1.5}.flow{fill:none;stroke:#236659;stroke-width:2.5;marker-end:url(#arrow)}
+</style>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#236659"/></marker>
+</defs>
+<rect width="1200" height="800" fill="#f3f7f9"/>
+<text x="44" y="49" class="title">RAG Search</text>
+<text x="45" y="83" class="fn">TypeScript API  /  PostgreSQL + pgvector  /  optional model generation</text>
+<text x="45" y="125" class="label">01   INDEX MARKDOWN</text>
+<text x="628" y="125" class="label">02   ASK A QUESTION</text>
+<rect x="44" y="141" width="528" height="98" rx="12" class="box"/>
+<text x="65" y="173" class="fn">POST /store_documents</text>
+<text x="65" y="202">Split infotech-docs/ at headings and paragraph breaks</text>
+<text x="65" y="224" class="small">Keep the relative file path and original line numbers.</text>
+<rect x="44" y="273" width="528" height="100" rx="12" class="box"/>
+<text x="65" y="306" class="fn">PostgreSQL + pgvector</text>
+<text x="65" y="334">Embed each passage locally with MiniLM</text>
+<text x="65" y="356" class="small">Store text, metadata and 384-dimensional vectors.</text>
+<rect x="628" y="141" width="528" height="98" rx="12" class="box"/>
+<text x="650" y="173" class="fn">POST /rag_search</text>
+<text x="650" y="203">“Which days are mandatory in the office?”</text>
+<text x="650" y="225" class="small">Choose hybrid (default) or vector retrieval.</text>
+<rect x="628" y="273" width="528" height="100" rx="12" class="box"/>
+<text x="650" y="306" class="fn">embed()</text>
+<text x="650" y="334">Encode the question with the same MiniLM model</text>
+<text x="650" y="356" class="small">Normalize the vector for cosine search.</text>
+<path class="flow" d="M308 239V271"/><path class="flow" d="M892 239V271"/>
+<path class="flow" d="M308 373V416"/><path class="flow" d="M892 373V416"/>
+<text x="320" y="401" class="small">Stored passages</text><text x="904" y="401" class="small">Query vector</text>
+<rect x="44" y="418" width="1112" height="80" rx="12" fill="#d7f1e9" stroke="#80baaa"/>
+<text x="600" y="450" class="fn" text-anchor="middle">retrieveDocuments()  →  rankChunks()</text>
+<text x="600" y="478" text-anchor="middle">Rank by cosine distance. Hybrid mode combines vector and BM25 ranks using reciprocal rank fusion.</text>
+<path class="flow" d="M308 498V536"/>
+<rect x="44" y="538" width="528" height="91" rx="12" class="box"/>
+<text x="65" y="573" class="fn">retrieveOnly: true   (default)</text>
+<text x="65" y="604">Return ranked passages, scores and source lines.</text>
+<path class="flow" d="M892 498V536"/>
+<rect x="628" y="538" width="528" height="91" rx="12" fill="#fff0d5" stroke="#d6a352"/>
+<text x="650" y="573" class="fn">retrieveOnly: false</text>
+<text x="650" y="604">Send passages to the model and verify citation ranges.</text>
+<path d="M44 661H1156" stroke="#bccdd6"/>
+<text x="44" y="691" class="label">SEPARATE EXAMPLES</text>
+<text x="44" y="726" class="fn">POST /complete_rag_demo</text>
+<text x="44" y="754">Search built-in policies and return a simulated answer.</text>
+<text x="628" y="726" class="fn">POST /agentic_chunking_demo</text>
+<text x="628" y="754">The model chooses topic boundaries for the supplied text.</text>
+</svg>
